@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 
 const ICONS = {
   widgets: "/icons/widgets.svg",
@@ -6,6 +7,8 @@ const ICONS = {
   bell: "/icons/bell.svg",
   group: "/icons/group-323.svg",
   search: "/icons/search.svg",
+  user: "/icons/user.svg",
+  back: "/icons/back.svg",
 };
 
 const projetos = [
@@ -19,11 +22,14 @@ const projetos = [
   { id: "08", nome: "Projeto integrador 8", curso: "Análise e Desenvolvimento" },
   { id: "09", nome: "Projeto integrador 9", curso: "Jogos Digitais" },
   { id: "10", nome: "Projeto integrador 10", curso: "Sistemas de Informação" },
+  // 👇 novos 2 cards
   { id: "11", nome: "Projeto integrador 11", curso: "Engenharia de Software" },
   { id: "12", nome: "Projeto integrador 12", curso: "Cibersegurança" },
 ];
 
 export default function PageMobile() {
+  const router = useRouter();
+
   return (
     <div className="min-h-screen w-full bg-[#F8F3FB] px-4 pt-6 pb-10">
       {/* HEADER */}
@@ -32,12 +38,26 @@ export default function PageMobile() {
           <img src={ICONS.widgets} alt="logo" className="w-6 h-6" />
           <span className="text-[22px] font-semibold text-[#6B217E]">AURORA</span>
         </div>
-        <div className="flex gap-2">
-          <div className="w-9 h-9 bg-[#7B3AED] rounded-[10px] flex items-center justify-center">
-            <img src={ICONS.plus} alt="novo" className="w-4 h-4" />
+
+        {/* Ícones de ação com seta */}
+        <div className="flex items-center gap-3">
+          {/* Seta de voltar (somente visual) */}
+          <div className="w-9 h-9 bg-[#EAE3F7] rounded-[10px] flex items-center justify-center cursor-default">
+            <img src={ICONS.back} alt="Voltar" className="w-4 h-4" />
           </div>
+
+          {/* Sino de notificações */}
           <div className="w-9 h-9 bg-[#EAE3F7] rounded-[10px] flex items-center justify-center">
             <img src={ICONS.bell} alt="notificações" className="w-4 h-4" />
+          </div>
+
+          {/* FOTO E NOME */}
+          <div
+            className="flex items-center gap-2 cursor-pointer"
+            onClick={() => router.push("/perfil")}
+          >
+            <img src={ICONS.user} alt="Usuário" className="w-7 h-7 rounded-full" />
+            <span className="text-sm font-medium text-[#383838]">Prof. Sílvia</span>
           </div>
         </div>
       </header>
@@ -46,6 +66,7 @@ export default function PageMobile() {
       <main className="rounded-[28px] bg-white ring-1 ring-black/5 p-5">
         <h2 className="text-[22px] font-semibold text-[#383838] mb-4">Meus projetos</h2>
 
+        {/* CAMPO DE BUSCA */}
         <div className="relative mb-6">
           <img src={ICONS.search} alt="Buscar" className="absolute left-3 top-3 w-4 h-4 opacity-60" />
           <input
@@ -54,6 +75,7 @@ export default function PageMobile() {
           />
         </div>
 
+        {/* GRID DE PROJETOS */}
         <div className="grid grid-cols-2 gap-4">
           {projetos.map((p) => (
             <article key={p.id} className="p-4 rounded-[20px] bg-[#FAF9FB] ring-1 ring-gray-200">
@@ -64,7 +86,6 @@ export default function PageMobile() {
                 Contrary to popular belief, Lorem Ipsum is not simply random text.
               </p>
               <div className="mt-4">
-                <span className="block text-sm font-semibold text-[#383838] mb-1">Professores</span>
                 <img src={ICONS.group} alt="Professores" className="h-8 w-auto" />
               </div>
             </article>
